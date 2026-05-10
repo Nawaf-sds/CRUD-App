@@ -1,0 +1,262 @@
+/* إعدادات عامة لتجنب مشاكل الأحجام */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* لون خلفية داكن ومريح للعين (Deep Navy/Slate) بدلاً من الأسود الصارخ */
+    background: #0f172a; 
+    color: #f8fafc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* تحويل الحاوية الرئيسية إلى "بطاقة" (Card) احترافية */
+.crud {
+    width: 85%;
+    max-width: 1200px; /* لضمان عدم تمددها بشكل مزعج في الشاشات العملاقة */
+    margin: 40px auto;
+    background: #1e293b; /* لون البطاقة أفتح قليلاً من الخلفية لإعطاء عمق */
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* ظل ناعم */
+}
+
+.head {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.head h1 {
+    font-size: 2.5rem;
+    color: #38bdf8; /* لون أزرق سماوي عصري للعنوان */
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.head p {
+    color: #94a3b8; /* لون رمادي فاتح للنص الفرعي */
+    font-size: 0.95rem;
+}
+
+/* تنسيق حقول الإدخال */
+input {
+    width: 100%;
+    height: 45px; /* زيادة الارتفاع لسهولة القراءة واللمس */
+    outline: none;
+    border: 1px solid #334155; /* حد خفيف جداً */
+    background: #0f172a;
+    margin: 8px 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* تأثير احترافي عند النقر على الحقل بدلاً من التكبير المزعج */
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); /* Focus Ring */
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+/* ترتيب حقول الأسعار بطريقة Flexbox عصرية */
+.price {
+    display: flex;
+    gap: 15px; /* مسافة متساوية بين الحقول */
+    align-items: center;
+    margin: 8px 0;
+}
+
+.price input {
+    margin: 0; /* إلغاء المارجن لأن Flexbox يقوم بالمهمة */
+}
+
+/* تصميم الإجمالي (Total) كشريط أنيق */
+#total {
+    background: #ef4444; /* أحمر ناعم افتراضياً */
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    min-width: 120px;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: background 0.4s; /* انتقال سلس للون الأخضر */
+}
+
+#total::before {
+    content: 'Total: ';
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* الأزرار الأساسية */
+button {
+    width: 100%;
+    height: 45px;
+    background: #38bdf8;
+    border: none;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* تأثير الـ Hover للأزرار */
+button:hover {
+    background: #0ea5e9;
+    transform: translateY(-2px); /* ارتفاع بسيط للأعلى */
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+}
+
+.searchBlock {
+    margin: 30px 0 15px;
+}
+
+.btnSearch {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btnSearch button {
+    background: #475569; /* لون مختلف لأزرار البحث لتمييزها */
+    color: white;
+}
+
+.btnSearch button:hover {
+    background: #64748b;
+    box-shadow: 0 5px 15px rgba(100, 116, 139, 0.4);
+}
+
+/* تنسيق الجدول الاحترافي */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #0f172a;
+    border-radius: 10px;
+    overflow: hidden; /* لضمان دوران حواف الجدول */
+}
+
+table th {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center; /* توسيط النصوص في الجدول */
+    border-bottom: 1px solid #1e293b; /* خط سفلي فقط للترتيب */
+}
+
+th {
+    background: #0f172a;
+}
+
+/* تمييز الصفوف بخلفية خفيفة */
+tr:nth-child(even) {
+    background: #151f32;
+}
+
+tr:hover {
+    background: #1e293b;
+}
+
+/* تصغير أزرار الجدول وتلوينها */
+td button {
+    height: 35px;
+    font-size: 0.9rem;
+    margin-top: 0;
+    border-radius: 6px;
+}
+
+/* زر التعديل في الجدول */
+td button[onclick^="update"] {
+    background: #f59e0b; /* برتقالي */
+    color: white;
+}
+td button[onclick^="update"]:hover {
+    background: #d97706;
+}
+
+/* زر الحذف في الجدول */
+td button[onclick^="delete"], 
+#deleteAll button {
+    background: #ef4444; /* أحمر */
+    color: white;
+}
+td button[onclick^="delete"]:hover, 
+#deleteAll button:hover {
+    background: #dc2626;
+    box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+}
+
+
+/* =========================================
+   التجاوب مع الشاشات والهواتف (Responsive)
+   ========================================= */
+
+/* 1. السحر هنا: جعل حاوية الجدول قابلة للتمرير الأفقي */
+.output {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* إجبار الجدول على أخذ عرض كافٍ حتى لا تنضغط الأعمدة وتختفي */
+table {
+    min-width: 900px; 
+}
+
+/* 2. استعلامات الوسائط (Media Queries) لشاشات الجوال والآيباد */
+@media (max-width: 768px) {
+    .crud {
+        width: 95%; /* استغلال مساحة الشاشة بالكامل في الجوال */
+        padding: 15px; /* تقليل المسافات الداخلية */
+        margin: 20px auto;
+    }
+
+    .head h1 {
+        font-size: 1.8rem; /* تصغير العنوان ليناسب الشاشة */
+    }
+
+    /* تحويل حقول السعر إلى شبكة مرنة لتجنب خروجها عن الشاشة */
+    .price {
+        flex-wrap: wrap; /* السماح للحقول بالنزول للسطر التالي */
+        gap: 10px;
+    }
+
+    .price input {
+        width: 48%; /* جعل كل حقلين بجوار بعضهما */
+        flex-grow: 1; /* التمدد لملء الفراغ */
+    }
+
+    #total {
+        width: 100%; /* زر الإجمالي يأخذ سطر كامل بمفرده */
+        margin-top: 5px;
+    }
+
+    /* ترتيب أزرار البحث لتصبح فوق بعضها */
+    .btnSearch {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btnSearch button {
+        width: 100%; /* أزرار البحث تأخذ العرض بالكامل لسهولة اللمس */
+    }
+}
